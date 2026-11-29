@@ -143,7 +143,7 @@ Promotion to enforced is its own step, so a rule can prove itself with warnings 
 
 For now, Constitution is just for me while I test it and build out the skill. I do plan to share it once it's ready.
 
-> **TODO (question 21):** What should a reader do after finishing the post?
+Next up is the skill that teaches agents how to use the Constitution, and then the real test: does my agent finally stop reaching for `useEffect`? Follow along, and I'll share the results in the next post.
 
 <!--
 Framing decisions still open:
