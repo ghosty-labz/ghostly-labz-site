@@ -4,8 +4,8 @@ title: "Stop Repeating Yourself to Your AI: Writing a Constitution for Coding Ag
 snippet: "Why I put my engineering standards into RFCs that coding agents and code reviewers can look up, instead of pasting the same reminders into context over and over."
 image:
   {
-    src: "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?&fit=crop&w=430&h=240",
-    alt: "TODO: replace placeholder image",
+    src: "/blog/constitution-header.jpg",
+    alt: "Robots in powdered wigs and colonial coats signing a parchment constitution with quill pens",
   }
 publishDate: "2026-11-28 12:00"
 category: "Engineering"
