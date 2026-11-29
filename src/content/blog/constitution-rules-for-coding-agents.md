@@ -48,14 +48,37 @@ This post is for anyone who wants to make AI better at writing and reviewing cod
 
 ### How it works
 
-> **TODO (question 8):** Walk through one real RFC from draft to merge, its payload, and how an agent uses it. Is there a real `useEffect` RFC to use as the running example, or should we write a sample one?
+The best way to show it is the rule that started all this: [RFC 0002, Reduce Use of useEffect](https://github.com/ghosty-labz/constitution/blob/main/rfcs/0002-reduce-use-effect.md).
 
-The workflow:
+**1. A person writes the RFC.** It starts from `templates/rfc.md` and reads like any RFC. It has a Summary, a Motivation explaining what goes wrong with unnecessary Effects, and a Proposal with the rules themselves. The rules are drawn from the React team's "You Might Not Need an Effect," the same post I kept pasting into context:
 
-1. Copy `templates/rfc.md` to `rfcs/NNNN-name.md` and write the standard.
-2. Set `status: approved` and open a pull request with just the RFC.
-3. An agent extracts the payload and updates the index on the branch.
-4. Merge. The rule is approved once it's on `main`.
+```markdown
+### When to use an Effect
+
+- An Effect MUST be used only to synchronize a component with an external
+  system, such as the browser DOM, a network connection, a timer, or a
+  non-React widget.
+- Code that runs because of a specific user interaction MUST live in the
+  event handler for that interaction rather than in an Effect.
+```
+
+**2. An agent extracts the requirements.** When the pull request is opened, the extraction agent pushes `constitution/0002-reduce-use-effect.json` to the branch. Each `MUST` and `SHOULD` sentence becomes a statement with a stable slug and a link back to its section of the RFC:
+
+```json
+{
+  "slug": "effects-only-synchronize-with-external-systems",
+  "section": ["Proposal", "When to use an Effect"],
+  "level": "MUST",
+  "text": "An Effect MUST be used only to synchronize a component with an external system, such as the browser DOM, a network connection, a timer, or a non-React widget.",
+  "href": "/rfcs/0002-reduce-use-effect/#when-to-use-an-effect"
+}
+```
+
+**3. Merging approves it.** Once the pull request is merged, the RFC's status flips to approved.
+
+**4. Agents look the rules up.** An MCP server makes it easy to browse the rules. An agent can start from `index.json`, load just the payload it needs, and follow `href` back to the full RFC when it wants the reasoning.
+
+> **TODO:** I'm still writing the skill that tells agents how to use the Constitution. Once it exists, describe how it fits with the MCP server, and add a link to the MCP server if it's public.
 
 > **TODO (question 9):** Why the strict format rules (one keyword per sentence, requirements only under `Proposal`, every sentence ends with a period)? Did any of them come from something going wrong?
 
@@ -75,7 +98,7 @@ The workflow:
 
 ### What I've learned
 
-> **TODO (question 16):** What changed once you started using it? Examples of faster reviews, ended arguments, or better agent behavior.
+Constitution is still being tested, so I don't have before-and-after results yet. I'll share them in a follow-up post.
 
 > **TODO (question 17):** What did you try first that didn't work?
 
