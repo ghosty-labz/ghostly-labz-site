@@ -117,7 +117,9 @@ The Constitution is meant to be used at two points.
 
 **In code review.** A review agent checks the pull request against the rules. When it finds a problem, it cites the slug, such as `effects-only-synchronize-with-external-systems`. The author can follow the slug back to the exact rule and the reasoning behind it, so the comment isn't just one agent's opinion.
 
-> **TODO (question 14):** When do you use the extraction agent on pull requests, and when the `extract-rfc` skill by hand?
+#### Two ways to extract
+
+Extraction happens in one of two ways. While I'm writing an RFC, I run the `extract-rfc` skill locally with a coding agent to see what the payload will look like before I open a pull request. Once the pull request is open, the extraction agent takes over and pushes the payload and index to the branch. Both use the same rules, so a payload that passes locally passes on the pull request too.
 
 > **TODO (question 15):** `check` can't verify whether a reworded statement kept the right slug. How do you handle that judgment call?
 
