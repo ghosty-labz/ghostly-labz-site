@@ -22,9 +22,9 @@ Tracking issue: see GitHub issue "Blog post: Constitution".
 
 It started with `useEffect`. One day I kept telling my coding agent not to use it. I even kept pasting the "You Might Not Need an Effect" post into its context, and it still reached for `useEffect` every time.
 
-That same day I read Cloudflare's blog post about their system called Codex, and it clicked. I shouldn't have to repeat myself. If the rule were written down as a well-written RFC that the agent could look up, the agent could check it for itself.
+That same day I read Cloudflare's post [How Cloudflare enforces engineering standards using AI](https://blog.cloudflare.com/engineering-standards-enforcement). It describes the Cloudflare Codex: engineering standards written as RFCs, with their `MUST` and `SHOULD` statements extracted into structured JSON so AI reviewers can check work against them without loading every RFC into context. Over about four months, their AI code reviewer flagged nearly 230,000 violations.
 
-> **TODO:** Add the link to the Cloudflare post and one or two sentences on what in it gave you the idea.
+That's when it clicked. I shouldn't have to repeat myself. If the rule were written down as a well-written RFC that the agent could look up, the agent could check it for itself. I didn't have Cloudflare's scale, but I had the same problem, so I built a small version of the idea for myself.
 
 Until then, my standards lived only in my head and in blog posts. Neither is something an agent can reliably find, and neither works for a whole team.
 
