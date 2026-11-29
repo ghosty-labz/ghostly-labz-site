@@ -111,7 +111,11 @@ Every RFC belongs to a domain, and every domain has an owner who approves the RF
 
 ### The agents
 
-> **TODO (question 13):** How does an agent use the Constitution during code review? During coding?
+The Constitution is meant to be used at two points.
+
+**Before coding.** An agent checks the rules before it writes code. If it's about to touch a React component, it looks up the `frontend` rules first and starts out knowing that an Effect is only for synchronizing with an external system. That's the reminder I used to type by hand, except now the agent goes and gets it.
+
+**In code review.** A review agent checks the pull request against the rules. When it finds a problem, it cites the slug, such as `effects-only-synchronize-with-external-systems`. The author can follow the slug back to the exact rule and the reasoning behind it, so the comment isn't just one agent's opinion.
 
 > **TODO (question 14):** When do you use the extraction agent on pull requests, and when the `extract-rfc` skill by hand?
 
