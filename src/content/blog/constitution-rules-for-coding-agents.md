@@ -86,7 +86,20 @@ The RFC format is strict on purpose. Every sentence with a requirement keyword h
 
 Those rules keep extraction exact. Each sentence becomes one statement with one level, so there's never a question of where a rule starts and ends or how strong it is. Because the extraction is exact, agents can trust it.
 
-> **TODO (question 10):** Why does `check` *prove* each extraction (exact sentences, sha256, stable slugs) instead of trusting the agent? What breaks if a payload drifts from its RFC?
+#### Proving the extraction
+
+An agent writes the JSON, but I don't take its word for it. Before anything is pushed, `check` proves the payload against the RFC:
+
+- Every statement's text is a sentence copied word for word from the RFC.
+- Every requirement keyword in the RFC is covered by exactly one statement.
+- The payload stores a sha256 hash of the RFC, so editing an RFC makes the check fail until it's extracted again.
+- Slugs are unique, and none can disappear.
+
+The hash is there so agents never enforce a stale rule. If someone changes an RFC, the old payload can't sit around pretending to be current.
+
+The slugs are there so a rule can be referenced. `effects-only-synchronize-with-external-systems` means the same thing today as it will a year from now, so anything that points at it keeps working.
+
+The one thing `check` can't prove is whether a reworded statement kept the right slug. That's a judgment call, and it stays with the agent and the reviewer.
 
 > **TODO (question 11):** Why is `index.json` separate from the payloads? Is it about context-window cost?
 
