@@ -141,7 +141,7 @@ The next big step is enforcement. Right now an RFC is either a draft or approved
 
 Promotion to enforced is its own step, so a rule can prove itself with warnings before it starts blocking anyone's work.
 
-> **TODO (question 20):** Internal only, or do you want others to adopt the pattern or fork the repo?
+For now, Constitution is just for me while I test it and build out the skill. I do plan to share it once it's ready.
 
 > **TODO (question 21):** What should a reader do after finishing the post?
 
