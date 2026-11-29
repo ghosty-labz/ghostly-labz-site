@@ -80,7 +80,11 @@ The best way to show it is the rule that started all this: [RFC 0002, Reduce Use
 
 > **TODO:** I'm still writing the skill that tells agents how to use the Constitution. Once it exists, describe how it fits with the MCP server, and add a link to the MCP server if it's public.
 
-> **TODO (question 9):** Why the strict format rules (one keyword per sentence, requirements only under `Proposal`, every sentence ends with a period)? Did any of them come from something going wrong?
+#### Strict rules, exact extraction
+
+The RFC format is strict on purpose. Every sentence with a requirement keyword has exactly one `MUST` or `SHOULD`, sits under `Proposal`, and ends with a period. A linter checks this on every pull request.
+
+Those rules keep extraction exact. Each sentence becomes one statement with one level, so there's never a question of where a rule starts and ends or how strong it is. Because the extraction is exact, agents can trust it.
 
 > **TODO (question 10):** Why does `check` *prove* each extraction (exact sentences, sha256, stable slugs) instead of trusting the agent? What breaks if a payload drifts from its RFC?
 
