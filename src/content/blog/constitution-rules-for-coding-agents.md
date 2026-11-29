@@ -132,9 +132,6 @@ So the extraction agent picks the slug, and I confirm it when I review the pull 
 Constitution is still being tested, so I don't have before-and-after results yet. I'll share them in a follow-up post.
 
 Before Constitution, the only thing I tried was pasting "You Might Not Need an Effect" into the agent's context. It didn't stick. I had to keep reminding the agent and keep pasting the post, and every time, a whole article went into context to deliver a handful of rules. Constitution fixes both problems: the rules are written down once, and the agent loads only the sentences it needs.
-
-> **TODO (question 18):** Anything surprising about writing standards that both people and machines have to read?
-
 ### What's next
 
 > **TODO (question 19):** What will promotion to `enforced` look like, and what changes once a rule is enforced?
