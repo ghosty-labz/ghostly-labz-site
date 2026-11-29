@@ -105,7 +105,9 @@ The one thing `check` can't prove is whether a reworded statement kept the right
 
 Loading every payload into an agent's context would undo the point of extracting just the requirements. So the Constitution also has `index.json`, with one line per RFC. The MCP server reads the index, so an agent can see which rules exist and load only the payloads that apply to what it's working on. The index keeps context low.
 
-> **TODO (question 12):** What do domains and owners do, and who decides what goes into a domain?
+#### Domains and owners
+
+Every RFC belongs to a domain, and every domain has an owner who approves the RFCs in it. Right now there are three: `constitution` for rules about the Constitution itself, `control-plane` for control plane services, and `frontend` for browser-side code like the `useEffect` RFC. I own all three for now. As the team grows, other people will take over domains, so the person approving a rule is the person who knows that area best.
 
 ### The agents
 
