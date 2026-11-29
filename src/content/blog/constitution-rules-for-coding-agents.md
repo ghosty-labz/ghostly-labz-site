@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Stop Repeating Yourself to Your AI: Writing a Constitution for Coding Agents"
 snippet: "Why I put my engineering standards into RFCs that coding agents and code reviewers can look up, instead of pasting the same reminders into context over and over."
 image:
@@ -12,11 +12,6 @@ category: "Engineering"
 author: "Gary Varner"
 tags: [ai, agents, code-review, engineering-standards]
 ---
-
-<!--
-DRAFT. Open questions are marked with "> **TODO**" blocks. Remove them before setting draft: false.
-Tracking issue: see GitHub issue "Blog post: Constitution".
--->
 
 ### Telling my agent the same thing over and over
 
@@ -32,7 +27,7 @@ This post is for anyone who wants to make AI better at writing and reviewing cod
 
 ### What Constitution is
 
-[Constitution](https://github.com/ghosty-labz/constitution) is a central repo of rules that keeps AI in check for a whole team.
+Constitution is a central repo of rules that keeps AI in check for a whole team.
 
 **Why RFCs?** I went with a standard people already know. There are plenty of examples on the web, so nobody has to learn a new format to write a rule.
 
@@ -48,7 +43,7 @@ This post is for anyone who wants to make AI better at writing and reviewing cod
 
 ### How it works
 
-The best way to show it is the rule that started all this: [RFC 0002, Reduce Use of useEffect](https://github.com/ghosty-labz/constitution/blob/main/rfcs/0002-reduce-use-effect.md).
+The best way to show it is the rule that started all this: RFC 0002, Reduce Use of useEffect.
 
 **1. A person writes the RFC.** It starts from `templates/rfc.md` and reads like any RFC. It has a Summary, a Motivation explaining what goes wrong with unnecessary Effects, and a Proposal with the rules themselves. The rules are drawn from the React team's "You Might Not Need an Effect," the same post I kept pasting into context:
 
@@ -77,8 +72,6 @@ The best way to show it is the rule that started all this: [RFC 0002, Reduce Use
 **3. Merging approves it.** Once the pull request is merged, the RFC's status flips to approved.
 
 **4. Agents look the rules up.** An MCP server makes it easy to browse the rules. An agent can start from `index.json`, load just the payload it needs, and follow `href` back to the full RFC when it wants the reasoning.
-
-> **TODO:** I'm still writing the skill that tells agents how to use the Constitution. Once it exists, describe how it fits with the MCP server, and add a link to the MCP server if it's public.
 
 #### Strict rules, exact extraction
 
@@ -132,6 +125,7 @@ So the extraction agent picks the slug, and I confirm it when I review the pull 
 Constitution is still being tested, so I don't have before-and-after results yet. I'll share them in a follow-up post.
 
 Before Constitution, the only thing I tried was pasting "You Might Not Need an Effect" into the agent's context. It didn't stick. I had to keep reminding the agent and keep pasting the post, and every time, a whole article went into context to deliver a handful of rules. Constitution fixes both problems: the rules are written down once, and the agent loads only the sentences it needs.
+
 ### What's next
 
 The next big step is enforcement. Right now an RFC is either a draft or approved. I'm adding a third status, `enforced`, that works the same way as in Cloudflare's Codex:
@@ -144,10 +138,3 @@ Promotion to enforced is its own step, so a rule can prove itself with warnings 
 For now, Constitution is just for me while I test it and build out the skill. I do plan to share it once it's ready.
 
 Next up is the skill that teaches agents how to use the Constitution, and then the real test: does my agent finally stop reaching for `useEffect`? Follow along, and I'll share the results in the next post.
-
-<!--
-Framing decisions still open:
-- Tone: build log, opinion piece, or tutorial?
-- Visuals: a diagram of the RFC → JSON → agent flow? An RFC next to its payload?
-- Header image: replace the placeholder above.
--->
