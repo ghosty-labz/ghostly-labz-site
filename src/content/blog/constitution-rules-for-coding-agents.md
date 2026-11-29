@@ -134,7 +134,12 @@ Constitution is still being tested, so I don't have before-and-after results yet
 Before Constitution, the only thing I tried was pasting "You Might Not Need an Effect" into the agent's context. It didn't stick. I had to keep reminding the agent and keep pasting the post, and every time, a whole article went into context to deliver a handful of rules. Constitution fixes both problems: the rules are written down once, and the agent loads only the sentences it needs.
 ### What's next
 
-> **TODO (question 19):** What will promotion to `enforced` look like, and what changes once a rule is enforced?
+The next big step is enforcement. Right now an RFC is either a draft or approved. I'm adding a third status, `enforced`, that works the same way as in Cloudflare's Codex:
+
+- **Approved** rules warn. A review agent points out the problem and cites the slug, but the merge isn't blocked.
+- **Enforced** rules block. If a change breaks a `MUST` from an enforced RFC, it can't be merged.
+
+Promotion to enforced is its own step, so a rule can prove itself with warnings before it starts blocking anyone's work.
 
 > **TODO (question 20):** Internal only, or do you want others to adopt the pattern or fork the repo?
 
