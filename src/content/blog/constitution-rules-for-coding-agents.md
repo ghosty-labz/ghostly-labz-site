@@ -101,7 +101,9 @@ The slugs are there so a rule can be referenced. `effects-only-synchronize-with-
 
 The one thing `check` can't prove is whether a reworded statement kept the right slug. That's a judgment call, and it stays with the agent and the reviewer.
 
-> **TODO (question 11):** Why is `index.json` separate from the payloads? Is it about context-window cost?
+#### Finding the right rules
+
+Loading every payload into an agent's context would undo the point of extracting just the requirements. So the Constitution also has `index.json`, with one line per RFC. The MCP server reads the index, so an agent can see which rules exist and load only the payloads that apply to what it's working on. The index keeps context low.
 
 > **TODO (question 12):** What do domains and owners do, and who decides what goes into a domain?
 
