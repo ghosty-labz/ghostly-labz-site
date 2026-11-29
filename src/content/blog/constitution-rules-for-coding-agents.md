@@ -99,7 +99,7 @@ The hash is there so agents never enforce a stale rule. If someone changes an RF
 
 The slugs are there so a rule can be referenced. `effects-only-synchronize-with-external-systems` means the same thing today as it will a year from now, so anything that points at it keeps working.
 
-The one thing `check` can't prove is whether a reworded statement kept the right slug. That's a judgment call, and it stays with the agent and the reviewer.
+The one thing `check` can't prove is whether a reworded statement kept the right slug. More on that below.
 
 #### Finding the right rules
 
@@ -121,7 +121,11 @@ The Constitution is meant to be used at two points.
 
 Extraction happens in one of two ways. While I'm writing an RFC, I run the `extract-rfc` skill locally with a coding agent to see what the payload will look like before I open a pull request. Once the pull request is open, the extraction agent takes over and pushes the payload and index to the branch. Both use the same rules, so a payload that passes locally passes on the pull request too.
 
-> **TODO (question 15):** `check` can't verify whether a reworded statement kept the right slug. How do you handle that judgment call?
+#### The one call a person makes
+
+Software can check almost everything about an extraction, but not whether a reworded rule should keep its old slug. A typo fix should keep it. A rule that now means something different should get a new one, or everything that cites the old slug ends up pointing at a rule nobody wrote.
+
+So the extraction agent picks the slug, and I confirm it when I review the pull request. The agent does the tedious part, and a person makes the one decision that needs judgment.
 
 ### What I've learned
 
